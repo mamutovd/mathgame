@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Tug of War</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <h1>🎮 Math Tug of War 🎮</h1>
+
+    <div class="difficulty-selector">
+        <h2>Select Difficulty Level</h2>
+        <div class="difficulty-buttons">
+            <button class="difficulty-btn easy active" onclick="setDifficulty('easy')">Easy</button>
+            <button class="difficulty-btn medium" onclick="setDifficulty('medium')">Medium</button>
+            <button class="difficulty-btn hard" onclick="setDifficulty('hard')">Hard</button>
+        </div>
+    </div>
+
+    <div class="game-container active">
+        <div class="score-display">
+            <span style="color: #3182ce;">Team 1: <span id="team1-score">0</span></span>
+            <span style="margin: 0 30px;">|</span>
+            <span style="color: #e53e3e;">Team 2: <span id="team2-score">0</span></span>
+        </div>
+
+        <div class="arena">
+            <div class="center-line"></div>
+            <div class="team team1">🦸</div>
+            <div class="team team2">🦹</div>
+            <div class="rope"></div>
+            <div class="rope-marker" id="ropeMarker"></div>
+        </div>
+
+        <div class="problem-section">
+            <div class="problem" id="problem">Problem will appear here</div>
+            <div class="answer-section">
+                <input type="text" id="team1-answer" placeholder="Team 1 Answer">
+                <button class="submit-btn team1-btn" onclick="submitAnswer(1)">Team 1 Submit</button>
+                <input type="text" id="team2-answer" placeholder="Team 2 Answer">
+                <button class="submit-btn team2-btn" onclick="submitAnswer(2)">Team 2 Submit</button>
+            </div>
+            <div class="feedback" id="feedback"></div>
+        </div>
+    </div>
+
+    <div class="victory-overlay" id="victoryOverlay">
+        <div class="victory-message">
+            <h2>Game Over!</h2>
+            <div class="winner" id="winnerDisplay"></div>
+            <button class="restart-btn" onclick="restartGame()">Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
